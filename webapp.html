@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Test your knowledge of the instruments played by jazz legends.">
+    <title>Name That Instrument | Jazz Quiz</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #3d3434;
+            color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            display: grid;
+            min-height: 100vh;
+            margin: 0;
+            padding: 2rem 1rem;
+            place-items: center;
+            background: #3d3434;
+        }
+
+        main {
+            width: min(100%, 720px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            padding: 0.65rem 1rem;
+            border: 1px solid #ffd166;
+            border-radius: 0.35rem;
+            color: #ffd166;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .back-link:focus-visible,
+        .back-link:hover {
+            background-color: #ffd166;
+            color: #3d3434;
+        }
+
+        .back-link:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .page-header {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .eyebrow {
+            margin: 0 0 0.5rem;
+            color: #ffd166;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 0.65rem;
+            font-size: clamp(2.2rem, 7vw, 3.5rem);
+            line-height: 1.05;
+        }
+
+        .page-header > p:last-child {
+            margin-bottom: 0;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .quiz-panel,
+        .result-panel {
+            padding: clamp(1.25rem, 5vw, 2rem);
+            border: 1px solid #806c60;
+            border-radius: 0.75rem;
+            background: #4a3f3f;
+            box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 25%);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+            color: #ffffff;
+            font-size: 0.95rem;
+        }
+
+        .stats-row p {
+            margin-bottom: 0;
+        }
+
+        .stats-row strong {
+            color: #ffd166;
+        }
+
+        .progress-track {
+            height: 0.5rem;
+            margin-bottom: 1.8rem;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #665959;
+        }
+
+        .progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: #ffd166;
+            transition: width 180ms ease-out;
+        }
+
+        #questionText {
+            margin-bottom: 1.25rem;
+            font-size: clamp(1.35rem, 4vw, 1.8rem);
+            line-height: 1.3;
+        }
+
+        .answer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+        }
+
+        .answer-button,
+        .primary-button {
+            min-height: 3.25rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid #9a8880;
+            border-radius: 0.35rem;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .answer-button {
+            background: #3d3434;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        .answer-button:hover:not(:disabled),
+        .answer-button:focus-visible {
+            border-color: #ffd166;
+            outline: 2px solid #ffd166;
+            outline-offset: 2px;
+        }
+
+        .answer-button:disabled {
+            cursor: default;
+        }
+
+        .answer-button.is-correct {
+            border-color: #82c99a;
+            background: #254735;
+        }
+
+        .answer-button.is-incorrect {
+            border-color: #e58b83;
+            background: #5a3333;
+        }
+
+        .feedback {
+            min-height: 3.25rem;
+            margin: 1rem 0 0;
+            color: #ffffff;
+            line-height: 1.55;
+        }
+
+        .primary-button {
+            margin-top: 0.75rem;
+            border-color: #ffd166;
+            background: transparent;
+            color: #ffd166;
+            border-radius: 0.35rem;
+        }
+
+        .primary-button:hover,
+        .primary-button:focus-visible {
+            background: #ffd166;
+            color: #3d3434;
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
+        }
+
+        .result-panel {
+            text-align: center;
+        }
+
+        .result-panel h2 {
+            margin-bottom: 0.75rem;
+            font-size: 1.8rem;
+        }
+
+        .result-panel p {
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 520px) {
+            .answer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <a class="back-link" href="index.html">Back to the jazz guitar page</a>
+
+        <header class="page-header">
+            <p class="eyebrow">A jazz musician quiz</p>
+            <h1>Name That Instrument</h1>
+            <p>Match each jazz legend with the instrument they are best known for.</p>
+        </header>
+
+        <section class="quiz-panel" id="quizPanel" aria-label="Jazz instrument quiz">
+            <div class="stats-row">
+                <p id="progressText">Question 1 of 7</p>
+                <p>Score: <strong id="score">0</strong></p>
+            </div>
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Quiz progress"
+                aria-valuemin="0"
+                aria-valuemax="7"
+                aria-valuenow="0">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <h2 id="questionText" aria-live="polite"></h2>
+            <div class="answer-grid" id="answerOptions"></div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+            <button class="primary-button" id="nextButton" type="button" hidden>Next musician</button>
+        </section>
+
+        <section class="result-panel" id="resultPanel" aria-live="polite" hidden>
+            <h2>Round complete</h2>
+            <p id="finalScore"></p>
+            <p id="resultMessage"></p>
+            <button class="primary-button" id="restartButton" type="button">Play again</button>
+        </section>
+    </main>
+
+    <script>
+        const questions = [
+            {
+                name: "Bill Evans",
+                instrument: "Piano",
+                fact: "Bill Evans is celebrated as a jazz pianist."
+            },
+            {
+                name: "Antonio Carlos Jobim",
+                instrument: "Guitar",
+                fact: "Jobim also played piano; guitar is the answer this quiz uses."
+            },
+            {
+                name: "Miles Davis",
+                instrument: "Trumpet",
+                fact: "Miles Davis became one of jazz's most influential trumpet players."
+            },
+            {
+                name: "John Coltrane",
+                instrument: "Saxophone",
+                fact: "John Coltrane was known for playing tenor and soprano saxophone."
+            },
+            {
+                name: "Dizzy Gillespie",
+                instrument: "Trumpet",
+                fact: "Dizzy Gillespie was a celebrated jazz trumpeter."
+            },
+            {
+                name: "Chet Baker",
+                instrument: "Trumpet",
+                fact: "Chet Baker was known for trumpet as well as singing."
+            },
+            {
+                name: "Kenny G",
+                instrument: "Saxophone",
+                fact: "Kenny G is known for playing soprano saxophone."
+            }
+        ];
+
+        const instruments = ["Trumpet", "Saxophone", "Guitar", "Piano"];
+        const quizPanel = document.querySelector("#quizPanel");
+        const resultPanel = document.querySelector("#resultPanel");
+        const progressText = document.querySelector("#progressText");
+        const progressBar = document.querySelector(".progress-track");
+        const progressFill = document.querySelector("#progressFill");
+        const scoreText = document.querySelector("#score");
+        const questionText = document.querySelector("#questionText");
+        const answerOptions = document.querySelector("#answerOptions");
+        const feedback = document.querySelector("#feedback");
+        const nextButton = document.querySelector("#nextButton");
+        const finalScore = document.querySelector("#finalScore");
+        const resultMessage = document.querySelector("#resultMessage");
+        const restartButton = document.querySelector("#restartButton");
+
+        let questionOrder = [];
+        let questionIndex = 0;
+        let score = 0;
+        let answered = false;
+
+        function shuffle(items) {
+            const shuffled = [...items];
+            for (let index = shuffled.length - 1; index > 0; index -= 1) {
+                const randomIndex = Math.floor(Math.random() * (index + 1));
+                [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+            }
+            return shuffled;
+        }
+
+        function currentQuestion() {
+            return questions[questionOrder[questionIndex]];
+        }
+
+        function showQuestion() {
+            const questionNumber = questionIndex + 1;
+            const question = currentQuestion();
+
+            answered = false;
+            progressText.textContent = `Question ${questionNumber} of ${questions.length}`;
+            progressBar.setAttribute("aria-valuenow", String(questionNumber - 1));
+            progressFill.style.width = `${((questionNumber - 1) / questions.length) * 100}%`;
+            questionText.textContent = `Which instrument is ${question.name} best known for?`;
+            feedback.textContent = "";
+            nextButton.hidden = true;
+            answerOptions.replaceChildren();
+
+            shuffle(instruments).forEach((instrument) => {
+                const button = document.createElement("button");
+                button.className = "answer-button";
+                button.type = "button";
+                button.textContent = instrument;
+                button.addEventListener("click", () => chooseAnswer(instrument, button));
+                answerOptions.append(button);
+            });
+        }
+
+        function chooseAnswer(selectedInstrument, selectedButton) {
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+            const question = currentQuestion();
+            const isCorrect = selectedInstrument === question.instrument;
+
+            if (isCorrect) {
+                score += 1;
+                scoreText.textContent = String(score);
+            }
+
+            answerOptions.querySelectorAll("button").forEach((button) => {
+                button.disabled = true;
+                if (button.textContent === question.instrument) {
+                    button.classList.add("is-correct");
+                }
+            });
+
+            if (!isCorrect) {
+                selectedButton.classList.add("is-incorrect");
+            }
+
+            feedback.textContent = isCorrect
+                ? `Correct! ${question.fact}`
+                : `Not quite. The answer is ${question.instrument}. ${question.fact}`;
+
+            nextButton.textContent = questionIndex === questionOrder.length - 1
+                ? "See your results"
+                : "Next musician";
+            nextButton.hidden = false;
+            nextButton.focus();
+        }
+
+        function showResults() {
+            quizPanel.hidden = true;
+            resultPanel.hidden = false;
+            progressText.textContent = "Round complete";
+            progressBar.setAttribute("aria-valuenow", String(questions.length));
+            progressFill.style.width = "100%";
+            finalScore.textContent = `You got ${score} out of ${questions.length} correct.`;
+
+            if (score === questions.length) {
+                resultMessage.textContent = "Perfect score. You know your jazz legends!";
+            } else if (score >= 4) {
+                resultMessage.textContent = "Nice work. Play another round to improve your score.";
+            } else {
+                resultMessage.textContent = "Keep listening and learning. Try another round!";
+            }
+
+            restartButton.focus();
+        }
+
+        function startGame() {
+            questionOrder = shuffle(questions.map((question, index) => index));
+            questionIndex = 0;
+            score = 0;
+            scoreText.textContent = "0";
+            quizPanel.hidden = false;
+            resultPanel.hidden = true;
+            showQuestion();
+        }
+
+        nextButton.addEventListener("click", () => {
+            questionIndex += 1;
+            if (questionIndex === questionOrder.length) {
+                showResults();
+            } else {
+                showQuestion();
+            }
+        });
+
+        restartButton.addEventListener("click", startGame);
+        startGame();
+    </script>
+</body>
+</html>

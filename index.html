@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jazz Musicians</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <div class="page-heading">
+        <h1 class="title">Jazz Musicians</h1>
+        <h2 class="sub header">Some of my favorite jazz musicians and songs</h2>
+    </div>
+
+    <nav class="site-nav" aria-label="Site navigation">
+        <a href="resume.html">Back to my professional résumé</a>
+        <a href="webapp.html">Play the jazz instrument quiz</a>
+    </nav>
+
+<nav class="jump-nav" aria-label="Jump to a musician">
+    <ul>
+        <li><a href="#joe-pass">Joe Pass</a></li>
+        <li><a href="#jobim">Antonio Carlos Jobim</a></li>
+        <li><a href="#bill-evans">Bill Evans</a></li>
+        <li><a href="#video">Jump to the video</a></li>
+        <li><a href="#tableau">Jazz standards graph</a></li>
+    </ul>
+</nav>
+    <div class="musicians">
+        <ul>
+            <li class="musician">
+                <h3 id="joe-pass">Joe Pass</h3>
+                <img src="assets/joe.pass.jpg" alt="Joe Pass" class="musician-image">
+                <ol>
+                        <li>Satin Doll</li>
+                        <li>All the Things You Are</li>
+                        <li>Autumn Leaves</li>
+                </ol>
+            </li>
+            <li class="musician">
+                <h3 id="jobim">Antonio Carlos Jobim</h3>
+                <img src="assets/tom.jobim.jpg" alt="Tom Jobim" class="musician-image">
+                <ol>
+                        <li>Wave</li>
+                        <li>Corcovado</li>
+                        <li>The Girl from Ipanema</li>
+                </ol>
+            </li>
+            <li class="musician">
+                <h3 id="bill-evans">Bill Evans</h3>
+                <img src="assets/bill.evans.jpg" alt="Bill Evans" class="musician-image">
+                <ol>
+                        <li>Waltz for Debby</li>
+                        <li>A Child is Born</li>
+                        <li>Blue in Green</li>
+                </ol>
+            </li>
+        </ul>
+    </div>
+    <section id="video">
+    <div class="video-wrapper">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/dH3GSrCmzC8?si=bSTv2YqC9wisD736" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+</section>
+<section id="tableau">
+    <h2>Popularity of Jazz Standards</h2>
+    <p>Explore this interactive Tableau visualization of Richard Rodgers compositions.</p>
+    <div class="tableau-wrapper">
+        <iframe
+            src="https://public.tableau.com/views/PopularityofJazzStandardsdashboard/RichardRodgers1Composer?:showVizHome=no&amp;:embed=true"
+            title="Interactive Tableau visualization: Popularity of Jazz Standards"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+    <p>
+        <a href="https://public.tableau.com/app/profile/jennifer.smith1200/viz/PopularityofJazzStandardsdashboard/RichardRodgers1Composer"
+           class="tableau-link"
+           target="_blank"
+           rel="noopener noreferrer">Open the visualization on Tableau Public</a>
+    </p>
+</section>
+</body>
+</html>
+
